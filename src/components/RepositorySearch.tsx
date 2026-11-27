@@ -22,7 +22,7 @@ function formatDate(value: string): string | null {
   return new Intl.DateTimeFormat(undefined, { dateStyle: 'medium' }).format(date)
 }
 
-function RateLimitNote({ rateLimit }: { rateLimit: GitHubRateLimit }) {
+export function RateLimitNote({ rateLimit }: { rateLimit: GitHubRateLimit }) {
   if (rateLimit.remaining === null) return null
 
   return (
@@ -35,7 +35,7 @@ function RateLimitNote({ rateLimit }: { rateLimit: GitHubRateLimit }) {
   )
 }
 
-function RepositoryCard({ repository }: { repository: GitHubRepository }) {
+export function RepositoryCard({ repository }: { repository: GitHubRepository }) {
   const updatedDate = formatDate(repository.updatedAt)
 
   return (

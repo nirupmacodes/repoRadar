@@ -55,6 +55,12 @@ export type RepositorySearchResult = {
   rateLimit: GitHubRateLimit
 }
 
+export type RepositorySearchOptions = {
+  perPage?: number
+  sort?: 'stars' | 'forks' | 'help-wanted-issues' | 'updated'
+  order?: 'asc' | 'desc'
+}
+
 const EMPTY_RATE_LIMIT: GitHubRateLimit = {
   remaining: null,
   resetAt: null,
@@ -124,8 +130,10 @@ function toRepository(value: Record<string, unknown>): GitHubRepository {
   }
 }
 
-function buildSearchUrl(query: string): string {
-  const parameters = new URLSearchParams({ q: query, per_page: '5' })
+function buildSearchUrl(query: string, options: RepositorySearchOptions): string {
+  const parameters = new URLSearchParams({ q: query, per_page: String(options.perPage ?? 5) })
+  if (options.sort) parameters.set('sort', options.sort)
+  if (options.order) parameters.set('order', options.order)
   return `${GITHUB_SEARCH_URL}?${parameters.toString()}`
 }
 
@@ -141,6 +149,7 @@ async function readErrorMessage(response: Response): Promise<string | null> {
 export async function searchRepositories(
   rawQuery: string,
   signal?: AbortSignal,
+  options: RepositorySearchOptions = {},
 ): Promise<RepositorySearchResult> {
   const query = rawQuery.trim()
   if (query.length < 2) {
@@ -153,7 +162,7 @@ export async function searchRepositories(
 
   let response: Response
   try {
-    response = await fetch(buildSearchUrl(query), {
+    response = await fetch(buildSearchUrl(query, options), {
       signal,
       headers: {
         Accept: 'application/vnd.github+json',

@@ -976,6 +976,17 @@ a {
 .repository-result__topics li { padding: 0.23rem 0.5rem; border: 1px solid #d4e9e0; border-radius: 999px; background: #f3faf6; color: #256456; font-size: 0.67rem; }
 .repository-result__meta { margin-top: 0.7rem; }
 .rate-limit-note { margin: 0.9rem 0 0; color: var(--color-muted); font-size: 0.72rem; }
+.repository-shelf { min-height: 9rem; }
+.shelf-status { display: flex; min-height: 5.5rem; align-items: center; gap: 0.7rem; padding: 1rem; border: 1px solid #e0e7e5; border-radius: 0.9rem; background: rgba(255,255,255,0.84); color: #536273; font-size: 0.82rem; line-height: 1.5; }
+.shelf-status--note { min-height: auto; padding: 0.6rem 0.2rem 0; border: 0; background: transparent; font-size: 0.7rem; }
+.shelf-status--error { align-items: flex-start; flex-direction: column; border-color: #efc7bd; background: #fff8f5; color: #783b2e; }
+.shelf-status--error button { padding: 0.45rem 0.7rem; border: 1px solid #e8b7a8; border-radius: 0.55rem; background: #fff; color: #783b2e; font-size: 0.75rem; font-weight: 700; cursor: pointer; }
+.issue-signals { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.85rem; }
+.issue-signal { display: flex; min-height: 11rem; flex-direction: column; align-items: flex-start; padding: 1.15rem; border: 1px solid #dce6e3; border-radius: 0.9rem; background: #fff; }
+.issue-signal__label { display: inline-flex; padding: 0.35rem 0.65rem; border: 1px solid #d4e9e0; border-radius: 999px; background: #f3faf6; color: #256456; font-size: 0.72rem; font-weight: 750; }
+.issue-signal p { flex: 1; margin: 0.8rem 0 1rem; color: #536273; font-size: 0.8rem; line-height: 1.55; }
+.issue-signal a { color: var(--color-brand-strong); font-size: 0.75rem; font-weight: 740; text-decoration: underline; text-underline-offset: 3px; }
+.issue-signal a:hover { color: var(--color-brand); }
 .interest-summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 0.85rem; padding: 0.75rem 0.9rem; border: 1px solid rgba(23,107,97,0.13); border-radius: 0.8rem; background: rgba(255,255,255,0.72); }
 .interest-summary > div { display: grid; gap: 0.2rem; min-width: 0; }
 .interest-summary strong { color: #30574f; font-size: 0.74rem; }
@@ -1020,6 +1031,8 @@ a {
   .interest-setup__layout { grid-template-columns: 1fr; gap: 1.5rem; }
   .interest-setup__intro { position: static; }
   .interest-setup__intro h1 { max-width: 40rem; }
+  .issue-signals { grid-template-columns: 1fr; }
+  .issue-signal { min-height: auto; }
 }
 
 @media (max-width: 640px) {

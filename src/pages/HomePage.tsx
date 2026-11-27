@@ -1,5 +1,34 @@
 import { RepositorySearch } from '../components/RepositorySearch'
+import { RepositoryShelf } from '../components/RepositoryShelf'
 import type { UserPreferences } from '../lib/preferences'
+
+const RECENT_CUTOFF = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10)
+
+type HomePageProps = {
+  preferences: UserPreferences
+  storageNotice: string | null
+  onEditPreferences: () => void
+}
+
+type IssueSignalProps = {
+  label: string
+  description: string
+}
+
+function IssueSignal({ label, description }: IssueSignalProps) {
+  const query = `is:issue is:open label:"${label}"`
+  const href = `https://github.com/search?q=${encodeURIComponent(query)}&type=issues`
+
+  return (
+    <article className="issue-signal">
+      <span className="issue-signal__label">{label}</span>
+      <p>{description}</p>
+      <a href={href} target="_blank" rel="noreferrer">
+        Browse live issues on GitHub <span aria-hidden="true">↗</span>
+      </a>
+    </article>
+  )
+}
 
 type SectionHeadingProps = {
   eyebrow: string
@@ -14,31 +43,6 @@ function SectionHeading({ eyebrow, title, description, id }: SectionHeadingProps
       <p className="section-heading__eyebrow">{eyebrow}</p>
       <h2 id={id}>{title}</h2>
       <p className="section-heading__description">{description}</p>
-    </div>
-  )
-}
-
-type PreviewPanelProps = {
-  icon: 'trend' | 'spark' | 'issue' | 'clock'
-  title: string
-  description: string
-  note: string
-}
-
-function PreviewPanel({ icon, title, description, note }: PreviewPanelProps) {
-  return (
-    <div className="preview-panel">
-      <span className={`preview-panel__icon preview-panel__icon--${icon}`} aria-hidden="true">
-        {icon === 'trend' && '↗'}
-        {icon === 'spark' && '✳'}
-        {icon === 'issue' && '⌘'}
-        {icon === 'clock' && '◷'}
-      </span>
-      <div className="preview-panel__copy">
-        <strong>{title}</strong>
-        <p>{description}</p>
-      </div>
-      <span className="preview-panel__note">{note}</span>
     </div>
   )
 }
@@ -116,13 +120,12 @@ export function HomePage({ preferences, storageNotice, onEditPreferences }: Home
             id="trending-title"
             eyebrow="A pulse on open source"
             title="Trending repositories"
-            description="Projects to explore, ranked with signals you can understand—not stars alone."
+            description="Popular public projects, sorted by current stars. Star counts show attention, not historical growth or project health."
           />
-          <PreviewPanel
-            icon="trend"
-            title="Trending picks will appear here"
-            description="Live repository data is not connected yet. No sample projects or popularity claims are shown."
-            note="GitHub integration pending"
+          <RepositoryShelf
+            query="stars:>1000"
+            options={{ sort: 'stars', order: 'desc', perPage: 4 }}
+            emptyMessage="No repositories matched this popularity threshold."
           />
         </section>
 
@@ -133,11 +136,10 @@ export function HomePage({ preferences, storageNotice, onEditPreferences }: Home
             title="AI & emerging technology"
             description="Explore repositories around new tools and ideas, grounded in their actual topics and activity."
           />
-          <PreviewPanel
-            icon="spark"
-            title="A new corner of open source"
-            description="AI and emerging-technology discovery will use repository metadata, not generated recommendations."
-            note="Discovery Engine"
+          <RepositoryShelf
+            query={`topic:artificial-intelligence pushed:>=${RECENT_CUTOFF}`}
+            options={{ sort: 'updated', order: 'desc', perPage: 4 }}
+            emptyMessage="No recently updated repositories matched this AI topic. Try the main search above."
           />
         </section>
 
@@ -148,18 +150,10 @@ export function HomePage({ preferences, storageNotice, onEditPreferences }: Home
             title="Contribution opportunities"
             description="Look for real open issues and their labels. A label is a signal, never a promise that an issue is easy."
           />
-          <div className="contribution-preview">
-            <PreviewPanel
-              icon="issue"
-              title="Issues will show their real labels"
-              description="Issue discovery is planned for Milestone 3."
-              note="Contribution Intelligence"
-            />
-            <div className="label-examples" aria-label="Examples of contribution labels">
-              <span>good first issue</span>
-              <span>help wanted</span>
-              <span>documentation</span>
-            </div>
+          <div className="issue-signals" aria-label="Live GitHub issue searches">
+            <IssueSignal label="good first issue" description="Open issues tagged by maintainers as a possible starting point." />
+            <IssueSignal label="help wanted" description="Open issues where maintainers have asked the community for help." />
+            <IssueSignal label="documentation" description="Open issues labeled for documentation work." />
           </div>
         </section>
 
@@ -171,7 +165,7 @@ export function HomePage({ preferences, storageNotice, onEditPreferences }: Home
               title="Explore by technology"
               description="Start with the tools and topics you want to learn. Personalization will stay optional."
             />
-            <p className="technology-section__note">Technology filters are planned for the Discovery Engine.</p>
+            <p className="technology-section__note">Choose a technology to search GitHub directly from the search box above.</p>
           </div>
           <div className="technology-chips" aria-label="Technology examples">
             <span>TypeScript</span>
@@ -192,11 +186,10 @@ export function HomePage({ preferences, storageNotice, onEditPreferences }: Home
             title="Recently updated & emerging"
             description="Find projects with recent visible activity, without pretending a snapshot proves growth."
           />
-          <PreviewPanel
-            icon="clock"
-            title="Recent projects will appear here"
-            description="This section will use repository update timestamps once GitHub data is connected."
-            note="GitHub integration pending"
+          <RepositoryShelf
+            query={`pushed:>=${RECENT_CUTOFF}`}
+            options={{ sort: 'updated', order: 'desc', perPage: 4 }}
+            emptyMessage="No repositories with pushes in the last 30 days were found."
           />
         </section>
 
@@ -208,9 +201,4 @@ export function HomePage({ preferences, storageNotice, onEditPreferences }: Home
       </div>
     </main>
   )
-}
-type HomePageProps = {
-  preferences: UserPreferences
-  storageNotice: string | null
-  onEditPreferences: () => void
 }

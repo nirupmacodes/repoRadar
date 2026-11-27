@@ -1,10 +1,14 @@
 import { useEffect, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
-import { searchRepositories } from '../lib/github'
+import { searchRepositories, type RepositorySearchOptions } from '../lib/github'
 
 const SEARCH_DEBOUNCE_MS = 350
 
-export function useRepositorySearch(searchText: string, submittedText: string) {
+export function useRepositorySearch(
+  searchText: string,
+  submittedText: string,
+  options: RepositorySearchOptions = {},
+) {
   const normalizedText = searchText.trim()
   const normalizedSubmittedText = submittedText.trim()
   const [debouncedText, setDebouncedText] = useState(normalizedText)
@@ -22,8 +26,8 @@ export function useRepositorySearch(searchText: string, submittedText: string) {
     normalizedSubmittedText === normalizedText ? normalizedSubmittedText : debouncedText
 
   const search = useQuery({
-    queryKey: ['github', 'repository-search', activeText],
-    queryFn: ({ signal }) => searchRepositories(activeText, signal),
+    queryKey: ['github', 'repository-search', activeText, options],
+    queryFn: ({ signal }) => searchRepositories(activeText, signal, options),
     enabled: activeText.length >= 2,
   })
 
