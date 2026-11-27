@@ -1,3 +1,6 @@
+import { RepositorySearch } from '../components/RepositorySearch'
+import type { UserPreferences } from '../lib/preferences'
+
 type SectionHeadingProps = {
   eyebrow: string
   title: string
@@ -40,15 +43,6 @@ function PreviewPanel({ icon, title, description, note }: PreviewPanelProps) {
   )
 }
 
-function SearchGlyph() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <circle cx="10.8" cy="10.8" r="6.8" />
-      <path d="m16 16 4.2 4.2" />
-    </svg>
-  )
-}
-
 function RadarIllustration() {
   return (
     <div className="hero-art" aria-hidden="true">
@@ -76,7 +70,8 @@ function RadarIllustration() {
   )
 }
 
-export function HomePage() {
+export function HomePage({ preferences, storageNotice, onEditPreferences }: HomePageProps) {
+  const interests = [...preferences.technologyInterests, ...preferences.domainInterests]
   return (
     <main id="main-content">
       <section className="hero-section" id="discover" aria-labelledby="hero-title">
@@ -88,21 +83,15 @@ export function HomePage() {
               Explore what developers are building, follow the technologies you care about, and find a place to contribute.
             </p>
 
-            <div className="search-preview">
-              <label htmlFor="repository-search">Search public repositories</label>
-              <div className="search-control">
-                <SearchGlyph />
-                <input
-                  id="repository-search"
-                  type="search"
-                  placeholder="Try a language, topic, or idea"
-                  disabled
-                  aria-describedby="search-note"
-                />
-                <button type="button" disabled>Search</button>
+            <RepositorySearch />
+            <div className="interest-summary">
+              <div>
+                <strong>Your radar</strong>
+                <span>{interests.length ? interests.join(' · ') : 'Explore freely with no interests selected'}</span>
               </div>
-              <p id="search-note">Repository search connects in the next implementation slice.</p>
+              <button type="button" onClick={onEditPreferences}>Edit interests</button>
             </div>
+            {storageNotice && <p className="storage-notice" role="status">{storageNotice}</p>}
 
             <div className="hero-links">
               <a href="#technology" className="hero-links__primary">
@@ -219,4 +208,9 @@ export function HomePage() {
       </div>
     </main>
   )
+}
+type HomePageProps = {
+  preferences: UserPreferences
+  storageNotice: string | null
+  onEditPreferences: () => void
 }
