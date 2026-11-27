@@ -1,15 +1,28 @@
+import { Route, Routes } from 'react-router-dom'
+import { useState } from 'react'
+import { SiteFooter } from './components/SiteFooter'
+import { SiteHeader } from './components/SiteHeader'
+import { HomePage } from './pages/HomePage'
+import { NotFoundPage } from './pages/NotFoundPage'
+
 function App() {
+  const [isNavigationOpen, setIsNavigationOpen] = useState(false)
+
   return (
-    <main className="foundation" aria-labelledby="page-title">
-      <p className="eyebrow">Open-source discovery</p>
-      <h1 id="page-title">RepoRadar</h1>
-      <p className="intro">
-        A clearer way to find open-source projects worth exploring.
-      </p>
-      <p className="status" role="status">
-        Project foundation ready. Repository discovery is coming next.
-      </p>
-    </main>
+    <div className="site-frame" id="top">
+      <a className="skip-link" href="#main-content">
+        Skip to content
+      </a>
+      <SiteHeader
+        isNavigationOpen={isNavigationOpen}
+        onNavigationOpenChange={setIsNavigationOpen}
+      />
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="*" element={<NotFoundPage />} />
+      </Routes>
+      <SiteFooter />
+    </div>
   )
 }
 

@@ -10,3 +10,12 @@
 - Dependency audit during install reported 0 vulnerabilities.
 - No GitHub remote or Netlify connection is configured; no push or deployment was attempted.
 - Implementation commit: `1986c6a` (`chore: scaffold RepoRadar project foundation`).
+
+## 2026-11-27 — Milestone 1, Slice 2
+
+- Added a responsive RepoRadar site frame, section navigation, mobile menu, footer, and client-side home/not-found routes.
+- Added the six-section discovery homepage structure with clear data-not-connected states and no sample repositories.
+- Added accessibility affordances including skip navigation, keyboard dismissal, visible focus, and reduced-motion support.
+- Added tests for homepage sections, disabled search state, mobile menu dismissal, and not-found routing.
+- Verification: lint, typecheck, 4 tests, and production build passed.
+- Commit reference: `feat: build responsive discovery homepage shell`.

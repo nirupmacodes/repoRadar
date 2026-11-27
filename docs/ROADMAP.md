@@ -1,42 +1,53 @@
 # Roadmap
 
-Milestone status reflects implemented and verified work only.
+Milestone status reflects implemented and verified work only. A checked item is complete; unchecked work remains outstanding.
 
-## Milestone 1 — Foundation, product shell, and first live deployment
+## Milestone 1 — Foundation
 
 **Status: In progress**
 
-- [x] Inspect the repository before implementation.
 - [x] Establish the React, Vite, and TypeScript project foundation.
-- [x] Configure Tailwind CSS and design tokens.
-- [ ] Add routed responsive application shell and navigation.
-- [ ] Add typed GitHub API client and one live repository search preview.
-- [ ] Handle loading, empty, network-error, and rate-limit states.
+- [x] Configure Tailwind CSS and initial design tokens.
+- [x] Build the responsive application shell and navigation, including a client-side home route and not-found state.
+- [x] Establish the universal discovery homepage structure: hero, trending, AI/emerging, contribution opportunities, technology exploration, and recently updated projects.
+- [ ] Add a typed GitHub API client and initial live repository search integration.
+- [ ] Handle loading, empty, network-error, malformed-response, and rate-limit states.
 - [x] Create and maintain the project documentation set.
 - [ ] Configure Netlify SPA deployment from `main` and verify production.
 
-**Acceptance:** Install and documented development command work; build and type checks pass; desktop/mobile layout is usable; live public repository search works; request and error states are clear; no secrets are committed; Netlify production deployment and route refresh work; README setup is accurate.
+**Acceptance:** The documented local setup works; lint, typecheck, tests, and build pass; the responsive shell and homepage structure work across screen sizes; at least one real public GitHub search works with understandable loading, empty, and error states; no secrets are committed; production deployment and client-route refresh are verified; README setup is accurate.
 
-## Milestone 2 — Repository discovery experience
-
-**Status: Not started**
-
-Implement useful search, language/topic/star/update filters, supported sorting and pagination, shareable URL state, reusable repository cards, request caching, and accessible responsive states.
-
-**Acceptance:** Debounced search, correct filter reset and URL/back-forward behavior, reliable pagination, resilient cards, focused tests, and passing build/type checks.
-
-## Milestone 3 — Contribution discovery and repository evaluation
+## Milestone 2 — Discovery Engine
 
 **Status: Not started**
 
-Add repository detail routes, metadata, open issues and contribution-label filters, pull-request exclusion, and transparent contribution signals with their limitations.
+- Add separate trending, AI/emerging technology, contribution-opportunity, stack-matching, and recently updated discovery categories.
+- Add technology-based discovery and search, filters, sorting, and pagination.
+- Add optional personalization inputs for languages, frameworks/technologies, interests, experience level, and discovery preferences.
+- Keep discovery usable without preferences; experience level never restricts results.
+- Use local browser storage for preferences when persistence is implemented; explain ranking with observable repository data and never imply unsupported historical growth.
 
-**Acceptance:** Detail routes survive refresh, correct repository data and issue filters are shown, pull requests are excluded, missing metadata is safe, signals are explainable, and focused tests/build/type checks pass.
+**Acceptance:** Search and filters are debounced and URL behavior is sensible; category/ranking signals are transparent and distinguishable; personalization is optional and local; no unsupported health, growth, or beginner-friendly claims are made; focused tests, typecheck, and build pass.
 
-## Milestone 4 — Saved workspace, product polish, and release
+## Milestone 3 — Contribution Intelligence
 
 **Status: Not started**
 
-Add versioned local saved repositories and preferences, a Saved page, deterministic preference matching, accessibility/responsive review, final documentation, and verified production release.
+- Add repository detail routes and metadata.
+- Discover open issues and support `good first issue` and `help wanted` opportunities.
+- Exclude pull requests from issue results.
+- Show transparent contribution signals and explain their limitations.
 
-**Acceptance:** Saved data and preferences persist safely and predictably, the full experience works on phone/tablet/desktop, docs match the shipped product, checks pass, and the `main` production deployment is verified.
+**Acceptance:** Detail routes survive refresh; repository and issue data correspond to the selected project; labels are shown as signals rather than guarantees; missing metadata is handled safely; focused tests, typecheck, and build pass.
+
+## Milestone 4 — Personal Workspace and Release
+
+**Status: Not started**
+
+- Add saved repositories and a personal workspace.
+- Harden local persistence for preferences and saved repositories.
+- Use preferences to personalize discovery deterministically and explain actual matches.
+- Refine accessibility and responsive behavior, documentation, and production readiness.
+- Verify the production release from `main`.
+
+**Acceptance:** Saved items and preferences persist safely and predictably; preference matches are explainable; the complete experience works on phone, tablet, and desktop; docs match shipped behavior; checks pass; and the production deployment is verified.
