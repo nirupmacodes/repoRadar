@@ -2,7 +2,7 @@
 
 ## Goal
 
-RepoRadar is a personalized open-source discovery platform that helps developers find repositories worth exploring, understand why they appear, and locate meaningful contribution opportunities. Discovery should be useful immediately, without registration or an onboarding flow.
+RepoRadar is a personalized open-source discovery platform that helps developers find repositories worth exploring, understand why they appear, and locate meaningful contribution opportunities. Discovery works without registration; an optional, skippable first-visit interest picker offers a starting point without blocking access to the app.
 
 ## Audience
 
@@ -31,7 +31,7 @@ These are distinct discovery paths, not one list ordered only by GitHub stars.
 
 ## Personalization
 
-Personalization is optional. Users may select programming languages, frameworks and technologies, areas of interest (for example AI, DevTools, or WebRTC), an experience level, and project discovery preferences. Preferences will be stored locally in the browser; no account or cloud sync is part of the MVP. Experience level is a preference signal only and never a gate.
+Personalization is optional. The first-visit picker currently captures technologies and domains such as AI, DevTools, or WebRTC. The visit marker and selected interests use versioned browser `localStorage`; no account or cloud sync is part of the MVP. Users can skip setup or edit interests later. Selected interests are captured for future personalization but do not currently change GitHub search ranking. Experience level may be a later preference signal, never a gate.
 
 ## Discovery categories and evidence
 
@@ -59,7 +59,7 @@ The MVP does not include authentication, a custom backend or database, AI-genera
 ## Product and technical decisions
 
 - Use documented public GitHub APIs and treat unauthenticated rate limits as a product constraint.
-- Keep unpersonalized exploration available without registration or onboarding.
+- Keep unpersonalized exploration available without registration; let people skip the optional first-visit setup.
 - Keep optional preferences local to the browser.
 - Explain observable signals and their limitations; do not infer project health from one metric.
 - Build and review one milestone at a time, without marking future work complete.

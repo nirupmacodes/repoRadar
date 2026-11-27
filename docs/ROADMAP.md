@@ -10,8 +10,9 @@ Milestone status reflects implemented and verified work only. A checked item is 
 - [x] Configure Tailwind CSS and initial design tokens.
 - [x] Build the responsive application shell and navigation, including a client-side home route and not-found state.
 - [x] Establish the universal discovery homepage structure: hero, trending, AI/emerging, contribution opportunities, technology exploration, and recently updated projects.
-- [ ] Add a typed GitHub API client and initial live repository search integration.
-- [ ] Handle loading, empty, network-error, malformed-response, and rate-limit states.
+- [x] Add a typed GitHub API client and initial live repository search integration.
+- [x] Handle loading, empty, network-error, malformed-response, and rate-limit states.
+- [x] Offer optional first-visit technology/domain interests with a skip path and browser-local visit/preferences storage.
 - [x] Create and maintain the project documentation set.
 - [ ] Configure Netlify SPA deployment from `main` and verify production.
 
@@ -23,9 +24,9 @@ Milestone status reflects implemented and verified work only. A checked item is 
 
 - Add separate trending, AI/emerging technology, contribution-opportunity, stack-matching, and recently updated discovery categories.
 - Add technology-based discovery and search, filters, sorting, and pagination.
-- Add optional personalization inputs for languages, frameworks/technologies, interests, experience level, and discovery preferences.
+- Expand optional personalization inputs for experience level and discovery preferences; technology/domain interests are captured in Milestone 1.
 - Keep discovery usable without preferences; experience level never restricts results.
-- Use local browser storage for preferences when persistence is implemented; explain ranking with observable repository data and never imply unsupported historical growth.
+- Apply locally stored interests to discovery; explain ranking with observable repository data and never imply unsupported historical growth.
 
 **Acceptance:** Search and filters are debounced and URL behavior is sensible; category/ranking signals are transparent and distinguishable; personalization is optional and local; no unsupported health, growth, or beginner-friendly claims are made; focused tests, typecheck, and build pass.
 

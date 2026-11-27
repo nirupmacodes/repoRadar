@@ -6,14 +6,15 @@ RepoRadar serves beginners, intermediate developers, and experienced developers.
 
 ## Current status
 
-Milestone 1 is in progress. The React, Vite, TypeScript, and Tailwind foundation is in place, along with a responsive routed shell and the six-section discovery homepage structure. Repository search is visibly disabled until the GitHub API integration is added. Search/filter depth, repository details, issue discovery, and saved lists remain future work.
+Milestone 1 is in progress. The React, Vite, TypeScript, and Tailwind foundation is in place, along with a responsive routed shell, six-section discovery homepage, optional first-visit interests stored in this browser, and a small live GitHub repository search. Advanced discovery, repository details, issue discovery, saved lists, and production deployment remain future work.
 
 ## Stack
 
 - React and TypeScript with Vite
 - Tailwind CSS
 - React Router for client-side routing
-- GitHub REST API for public repository data (integration proof is planned in Milestone 1)
+- GitHub REST API for public repository search; unauthenticated search has strict rate limits
+- TanStack Query for request cancellation and short-lived search caching
 - Vitest and React Testing Library
 - Netlify for hosting (deployment setup is not yet connected)
 
@@ -35,7 +36,7 @@ npm run test
 npm run build
 ```
 
-No environment variables or GitHub token are required for the planned public, unauthenticated GitHub API integration. Never add a personal access token to frontend code or commit a real `.env` file.
+No environment variables or GitHub token are required for public repository search. The app stores the visit marker and selected interests in browser `localStorage`; clearing site data resets the first-visit screen. Never add a personal access token to frontend code or commit a real `.env` file.
 
 ## Deployment
 
