@@ -6,7 +6,7 @@ RepoRadar serves beginners, intermediate developers, and experienced developers.
 
 ## Current status
 
-Milestone 1 is in progress. The React, Vite, TypeScript, and Tailwind foundation is in place, along with a responsive routed shell, six-section discovery homepage, optional first-visit interests stored in this browser, and a small live GitHub repository search. Advanced discovery, repository details, issue discovery, saved lists, and production deployment remain future work.
+Milestone 1 implementation is complete except for Netlify deployment. The first Milestone 2 discovery slice is in progress: the responsive homepage now shows live GitHub repository shelves for popular, AI-topic, and recently pushed projects. Contribution labels link to live GitHub issue searches. Optional first-visit interests stay in this browser. In-app issue browsing, stack matching, repository details, and saved lists remain future work.
 
 ## Stack
 
@@ -48,4 +48,5 @@ The intended host is Netlify. A production site, GitHub remote, and verified dep
 - [Milestone roadmap](docs/ROADMAP.md)
 - [Architecture](docs/ARCHITECTURE.md)
 - [Milestone 1 progress report](docs/MILESTONE_1_PROGRESS.md)
+- [Milestone 2 progress report](docs/MILESTONE_2_PROGRESS.md)
 - [Development log](docs/DEVELOPMENT_LOG.md)

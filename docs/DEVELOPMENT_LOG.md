@@ -31,3 +31,11 @@
 - Implementation commit: `3249803` (`feat: add local interests and GitHub search`).
 - Focused test commit: `bb0c26f` (`test: cover RepoRadar search and interests`).
 - Progress and project documentation are recorded in the third Slice 3 commit.
+
+## 2026-11-27 — Milestone 2, Slice 1
+
+- Replaced the empty trending, AI/emerging, and recent-project placeholders with live GitHub repository shelves. Trending uses an explicit current-star sort; AI uses an `artificial-intelligence` topic and a 30-day push cutoff; recent projects use the same push cutoff and updated sort.
+- Replaced contribution-label examples with actionable GitHub issue searches for `good first issue`, `help wanted`, and `documentation`. In-app issue results remain in Milestone 3.
+- Generalized repository-search options for per-shelf sort/order/count and added shared loading, empty, API/network error, retry, and result presentation.
+- Verification: `npm run lint`, `npm run typecheck`, `npm run test` (3 files, 18 tests), `npm run build`, and `git diff --check` passed.
+- Added `docs/MILESTONE_2_PROGRESS.md`; implementation and tests are ready for review before further discovery work.

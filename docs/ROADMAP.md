@@ -20,9 +20,10 @@ Milestone status reflects implemented and verified work only. A checked item is 
 
 ## Milestone 2 — Discovery Engine
 
-**Status: Not started**
+**Status: In progress**
 
-- Add separate trending, AI/emerging technology, contribution-opportunity, stack-matching, and recently updated discovery categories.
+- [x] Show live GitHub repository shelves for popular, AI-topic, and recently pushed projects; link contribution labels to live GitHub issue searches.
+- [ ] Add in-app contribution-opportunity issue results and stack-matching discovery.
 - Add technology-based discovery and search, filters, sorting, and pagination.
 - Expand optional personalization inputs for experience level and discovery preferences; technology/domain interests are captured in Milestone 1.
 - Keep discovery usable without preferences; experience level never restricts results.
