@@ -18,4 +18,5 @@
 - Added accessibility affordances including skip navigation, keyboard dismissal, visible focus, and reduced-motion support.
 - Added tests for homepage sections, disabled search state, mobile menu dismissal, and not-found routing.
 - Verification: lint, typecheck, 4 tests, and production build passed.
-- Commit reference: `feat: build responsive discovery homepage shell`.
+- Implementation commit: `4b31ec4` (`feat: build responsive discovery homepage shell`).
+- Refreshed the Milestone 1 progress report after implementation; documentation commit: `docs: refresh Milestone 1 progress report`.

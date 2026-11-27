@@ -46,4 +46,5 @@ The intended host is Netlify. A production site, GitHub remote, and verified dep
 - [Product direction](docs/PRODUCT.md)
 - [Milestone roadmap](docs/ROADMAP.md)
 - [Architecture](docs/ARCHITECTURE.md)
+- [Milestone 1 progress report](docs/MILESTONE_1_PROGRESS.md)
 - [Development log](docs/DEVELOPMENT_LOG.md)
