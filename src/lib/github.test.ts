@@ -52,6 +52,22 @@ describe('GitHub public repository search', () => {
     expect(result.totalCount).toBe(1)
   })
 
+  it('supports explicit ranking and result-count parameters for discovery sections', async () => {
+    vi.mocked(fetch).mockResolvedValue(response({
+      total_count: 0,
+      incomplete_results: false,
+      items: [],
+    }))
+
+    await searchRepositories('topic:ai', undefined, { sort: 'stars', order: 'desc', perPage: 4 })
+
+    const requestedUrl = new URL(String(vi.mocked(fetch).mock.calls[0]?.[0]))
+    expect(requestedUrl.searchParams.get('q')).toBe('topic:ai')
+    expect(requestedUrl.searchParams.get('sort')).toBe('stars')
+    expect(requestedUrl.searchParams.get('order')).toBe('desc')
+    expect(requestedUrl.searchParams.get('per_page')).toBe('4')
+  })
+
   it('rejects too-short input before making a request', async () => {
     await expect(searchRepositories(' ')).rejects.toMatchObject({ kind: 'invalid-query' })
     expect(fetch).not.toHaveBeenCalled()

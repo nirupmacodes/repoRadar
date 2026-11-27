@@ -25,7 +25,14 @@ function markAsReturningVisitor() {
   }))
 }
 
-beforeEach(() => window.localStorage.clear())
+beforeEach(() => {
+  window.localStorage.clear()
+  vi.stubGlobal('fetch', vi.fn().mockImplementation(() => Promise.resolve(new Response(JSON.stringify({
+    total_count: 0,
+    incomplete_results: false,
+    items: [],
+  })))))
+})
 
 describe('RepoRadar application shell', () => {
   it('offers an optional interest setup to a first-time visitor', () => {
@@ -110,7 +117,42 @@ describe('RepoRadar application shell', () => {
 
     expect(await screen.findByRole('link', { name: /octo\/radar-demo/i }, { timeout: 3000 }))
       .toHaveAttribute('href', 'https://github.com/octo/radar-demo')
-    await waitFor(() => expect(fetch).toHaveBeenCalledTimes(1))
+    await waitFor(() => expect(vi.mocked(fetch).mock.calls.some(([requestUrl]) =>
+      String(requestUrl).includes('q=radar-demo'))).toBe(true))
+  })
+
+  it('populates discovery sections with live repository cards and useful issue search links', async () => {
+    markAsReturningVisitor()
+    vi.stubGlobal('fetch', vi.fn().mockImplementation(() => Promise.resolve(new Response(JSON.stringify({
+      total_count: 1,
+      incomplete_results: false,
+      items: [{
+        id: 9,
+        name: 'radar-demo',
+        full_name: 'octo/radar-demo',
+        html_url: 'https://github.com/octo/radar-demo',
+        owner: { login: 'octo' },
+        description: 'A small discovery demo',
+        language: 'TypeScript',
+        stargazers_count: 16,
+        forks_count: 3,
+        open_issues_count: 2,
+        updated_at: '2026-11-26T10:00:00Z',
+        topics: ['open-source'],
+      }],
+    })))))
+    renderApp()
+
+    await waitFor(() => expect(screen.getAllByRole('link', { name: /octo\/radar-demo/i }).length)
+      .toBeGreaterThanOrEqual(3))
+    const issueLinks = screen.getAllByRole('link', { name: /browse live issues on github/i })
+    expect(issueLinks).toHaveLength(3)
+    expect(issueLinks[0]).toHaveAttribute('href', expect.stringContaining('label%3A%22good%20first%20issue%22'))
+    const requestedQueries = vi.mocked(fetch).mock.calls.map(([requestUrl]) =>
+      new URL(String(requestUrl)).searchParams.get('q'),
+    )
+    expect(requestedQueries).toContain('stars:>1000')
+    expect(requestedQueries.some((query) => query?.startsWith('topic:artificial-intelligence'))).toBe(true)
   })
 
   it('opens the mobile navigation and closes it with Escape', () => {
